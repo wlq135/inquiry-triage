@@ -39,6 +39,10 @@
              background: color-mix(in srgb, var(--bg) 70%, var(--panel));
              border: 1px dashed var(--line); border-radius: 8px; font-size: 13px; }
   .actions { display: flex; gap: 10px; }
+  .reject-box { display: flex; gap: 8px; margin-top: 10px; }
+  .reject-box[hidden] { display: none; }
+  .reject-box input { flex: 1; font: inherit; padding: 6px 10px; border-radius: 6px;
+                      border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
   button { font: inherit; padding: 7px 14px; border-radius: 7px; cursor: pointer;
            border: 1px solid var(--line); background: transparent; color: var(--ink); }
   button.ok { border-color: var(--ok); color: var(--ok); }
@@ -66,7 +70,8 @@ async function loadStats() {
   const s = await r.json();
   const items = [
     ['邮件', s.messages], ['工单', s.tickets], ['待审草稿', s.pending_drafts],
-    ['已批准', s.approved], ['已外发', s.sent], ['审计条数', s.audit], ['待处理任务', s.queued_tasks],
+    ['已批准', s.approved], ['已驳回', s.rejected], ['已外发', s.sent],
+    ['审计条数', s.audit], ['待处理任务', s.queued_tasks],
   ];
   document.getElementById('stats').innerHTML = items
     .map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
@@ -95,22 +100,49 @@ async function loadList() {
       </div>
       <pre class="body">${esc(d.body)}</pre>
       <div class="actions">
-        <button class="ok" onclick="decide(${d.draft_id}, 'approve')">批准并加入发送队列</button>
-        <button class="bad" onclick="decide(${d.draft_id}, 'reject')">驳回</button>
+        <button class="ok" onclick="approve(${d.draft_id})">批准并加入发送队列</button>
+        <button class="bad" onclick="askReject(${d.draft_id})">驳回</button>
+      </div>
+      <div class="reject-box" id="rb-${d.draft_id}" hidden>
+        <input id="rr-${d.draft_id}" value="信息不准确，需人工核对" placeholder="驳回原因，会写进审计" />
+        <button class="bad" onclick="doReject(${d.draft_id})">确认驳回</button>
+        <button onclick="cancelReject(${d.draft_id})">取消</button>
       </div>
     </article>`).join('');
 }
 
-async function decide(id, action) {
-  const reason = action === 'reject' ? prompt('驳回原因') : null;
-  if (action === 'reject' && !reason) return;
-  const r = await fetch(`/api/drafts/${id}/${action}`, {
+async function post(path, body) {
+  const r = await fetch(path, {
     method: 'POST', headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({actor: 'sales.lead', reason}),
+    body: JSON.stringify(body),
   });
-  const data = await r.json();
-  if (!r.ok) { toast(data.detail || '操作失败'); return; }
-  toast(action === 'approve' ? `已批准，outbox=${data.outbox_id}` : '已驳回');
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) { toast(data.detail || '操作失败'); return null; }
+  return data;
+}
+
+async function approve(id) {
+  const data = await post(`/api/drafts/${id}/approve`, {actor: 'sales.lead'});
+  if (!data) return;
+  toast(`已批准，outbox=${data.outbox_id}`);
+  await Promise.all([loadStats(), loadList()]);
+}
+
+function askReject(id) {
+  const box = document.getElementById(`rb-${id}`);
+  box.hidden = false;
+  document.getElementById(`rr-${id}`).select();
+}
+
+function cancelReject(id) {
+  document.getElementById(`rb-${id}`).hidden = true;
+}
+
+async function doReject(id) {
+  const reason = document.getElementById(`rr-${id}`).value.trim() || '未填写原因';
+  const data = await post(`/api/drafts/${id}/reject`, {actor: 'sales.lead', reason});
+  if (!data) return;
+  toast('已驳回');
   await Promise.all([loadStats(), loadList()]);
 }
 

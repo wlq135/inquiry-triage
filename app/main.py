@@ -46,6 +46,7 @@ def stats() -> dict:
             "tickets": one("SELECT COUNT(*) FROM tickets"),
             "pending_drafts": one("SELECT COUNT(*) FROM drafts WHERE status='pending'"),
             "approved": one("SELECT COUNT(*) FROM drafts WHERE status='approved'"),
+            "rejected": one("SELECT COUNT(*) FROM drafts WHERE status='rejected'"),
             "sent": one("SELECT COUNT(*) FROM outbox WHERE state='sent'"),
             "audit": one("SELECT COUNT(*) FROM audit_log"),
             "queued_tasks": queue.pending_count(conn),
