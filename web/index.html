@@ -2,158 +2,527 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>询价工单审批台</title>
 <style>
   :root {
-    --bg: #f6f7f9; --panel: #ffffff; --ink: #16181d; --muted: #6b7280;
-    --line: #e3e6ec; --p1: #c0392b; --p2: #b7791f; --p3: #4a5568;
-    --ok: #1f7a4d; --bad: #a33; --accent: #2c5aa0;
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --panel-2: #fafbfc;
+    --ink: #0f1728;
+    --ink-2: #344054;
+    --muted: #667085;
+    --faint: #98a2b3;
+    --line: #e4e7ec;
+    --line-2: #d0d5dd;
+    --accent: #1d4ed8;
+    --accent-soft: #eff4ff;
+    --p1: #b42318;
+    --p2: #b54708;
+    --p3: #475467;
+    --ok: #067647;
+    --ok-soft: #ecfdf3;
+    --bad: #b42318;
+    --bad-soft: #fef3f2;
+    --warn-soft: #fffaeb;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .05);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #12141a; --panel: #1a1d25; --ink: #e8eaef; --muted: #9aa2ae;
-      --line: #2a2f3a; --p1: #e06c5e; --p2: #d9a441; --p3: #9aa2ae;
-      --ok: #4caf82; --bad: #e07070; --accent: #7aa7e8;
+      --bg: #0d1017;
+      --panel: #151922;
+      --panel-2: #1a1f2a;
+      --ink: #e9ecf2;
+      --ink-2: #c4cad6;
+      --muted: #8d95a5;
+      --faint: #6c7484;
+      --line: #252b38;
+      --line-2: #323a4a;
+      --accent: #6b9bff;
+      --accent-soft: #172038;
+      --p1: #f0756a;
+      --p2: #e0a33c;
+      --p3: #9aa3b2;
+      --ok: #4ec38a;
+      --ok-soft: #10291d;
+      --bad: #f0756a;
+      --bad-soft: #2b1715;
+      --warn-soft: #2a2110;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3);
     }
   }
+
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 14px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
-  header { padding: 20px 28px 12px; border-bottom: 1px solid var(--line); }
-  h1 { margin: 0 0 4px; font-size: 17px; letter-spacing: .2px; }
-  .sub { color: var(--muted); font-size: 12.5px; }
-  .stats { display: flex; gap: 22px; padding: 14px 28px; flex-wrap: wrap; }
-  .stat b { display: block; font-size: 19px; font-variant-numeric: tabular-nums; }
-  .stat span { color: var(--muted); font-size: 12px; }
-  main { padding: 8px 28px 60px; display: grid; gap: 14px; max-width: 980px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
-  .row { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
-  .tag { font-size: 11.5px; padding: 2px 7px; border-radius: 5px; border: 1px solid var(--line); color: var(--muted); }
-  .tag.p1 { color: var(--p1); border-color: var(--p1); }
-  .tag.p2 { color: var(--p2); border-color: var(--p2); }
-  .tag.p3 { color: var(--p3); }
-  .tag.human { color: var(--bad); border-color: var(--bad); }
-  .subject { font-weight: 600; margin: 0; }
-  .meta { color: var(--muted); font-size: 12px; margin-top: 2px; }
-  pre.body { white-space: pre-wrap; margin: 12px 0 14px; padding: 12px;
-             background: color-mix(in srgb, var(--bg) 70%, var(--panel));
-             border: 1px dashed var(--line); border-radius: 8px; font-size: 13px; }
-  .actions { display: flex; gap: 10px; }
-  .reject-box { display: flex; gap: 8px; margin-top: 10px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 14px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+  }
+  .head { display: flex; align-items: center; gap: 16px; padding: 14px 0 12px; }
+  h1 { margin: 0; font-size: 16px; font-weight: 650; letter-spacing: -.1px; }
+  .lede { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+  .head-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .pill {
+    font-size: 11.5px; color: var(--muted); border: 1px solid var(--line);
+    border-radius: 999px; padding: 3px 9px; white-space: nowrap;
+    background: var(--panel-2);
+  }
+  .pill .dot {
+    display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--ok); margin-right: 6px; vertical-align: 1px;
+  }
+
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+  .metric { padding: 16px 0 14px; border-right: 1px solid var(--line); }
+  .metric:last-child { border-right: 0; }
+  .metric b { display: block; font-size: 26px; font-weight: 650; letter-spacing: -.5px;
+              font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .metric span { color: var(--muted); font-size: 12px; }
+  .metric.zero b { color: var(--faint); }
+  .metric + .metric { padding-left: 22px; }
+
+  .substats {
+    display: flex; flex-wrap: wrap; gap: 18px; padding: 10px 0 0;
+    color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums;
+  }
+  .substats i { font-style: normal; color: var(--ink-2); font-weight: 600; }
+
+  nav.tabs { display: flex; gap: 4px; padding: 14px 0 0; border-bottom: 1px solid var(--line); }
+  .tab {
+    appearance: none; border: 0; background: transparent; color: var(--muted);
+    font: inherit; font-size: 13px; cursor: pointer; padding: 8px 10px 11px;
+    border-bottom: 2px solid transparent; margin-bottom: -1px; border-radius: 6px 6px 0 0;
+  }
+  .tab:hover { color: var(--ink-2); background: var(--panel-2); }
+  .tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
+  .tab .n {
+    display: inline-block; min-width: 18px; text-align: center;
+    font-size: 11px; font-variant-numeric: tabular-nums;
+    background: var(--panel-2); border: 1px solid var(--line);
+    border-radius: 999px; padding: 0 5px; margin-left: 5px; color: var(--muted);
+  }
+  .tab[aria-selected="true"] .n { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+
+  main { padding: 18px 0 80px; display: grid; gap: 10px; align-content: start; }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: var(--shadow); overflow: hidden;
+    border-left: 3px solid var(--line-2);
+  }
+  .card.p1 { border-left-color: var(--p1); }
+  .card.p2 { border-left-color: var(--p2); }
+  .card.p3 { border-left-color: var(--p3); }
+
+  .card-head { display: flex; align-items: flex-start; gap: 8px; padding: 14px 16px 0; }
+  .subject { font-size: 14.5px; font-weight: 620; margin: 0; letter-spacing: -.1px; flex: 1; min-width: 0; }
+
+  .badge {
+    font-size: 11px; line-height: 18px; padding: 0 7px; border-radius: 5px;
+    border: 1px solid var(--line); color: var(--muted); white-space: nowrap; flex: none;
+  }
+  .badge.st-pending { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); background: var(--accent-soft); }
+  .badge.st-approved { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 32%, var(--line)); background: var(--ok-soft); }
+  .badge.st-rejected { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 32%, var(--line)); background: var(--bad-soft); }
+  .badge.st-sent { color: var(--muted); background: var(--panel-2); }
+  .badge.warn { color: var(--p2); border-color: color-mix(in srgb, var(--p2) 32%, var(--line)); background: var(--warn-soft); }
+  .badge.prio { font-weight: 600; }
+  .badge.prio.p1 { color: var(--p1); border-color: color-mix(in srgb, var(--p1) 32%, var(--line)); }
+  .badge.prio.p2 { color: var(--p2); border-color: color-mix(in srgb, var(--p2) 32%, var(--line)); }
+
+  .meta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+    padding: 7px 16px 0; color: var(--muted); font-size: 12px;
+  }
+  .meta .sep { color: var(--line-2); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
+
+  .facts {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px;
+    margin: 12px 16px 0; background: var(--line); border: 1px solid var(--line);
+    border-radius: 7px; overflow: hidden;
+  }
+  .fact { background: var(--panel-2); padding: 7px 10px; min-width: 0; }
+  .fact dt { font-size: 10.5px; color: var(--faint); letter-spacing: .2px; }
+  .fact dd {
+    margin: 1px 0 0; font-size: 12.5px; font-weight: 550; color: var(--ink-2);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .fact dd.nil { color: var(--faint); font-weight: 400; }
+
+  .lines {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    margin: 10px 16px 0; font-size: 12px;
+  }
+  .lines-label { color: var(--faint); font-size: 11px; margin-right: 2px; }
+  .chip {
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 5px;
+    padding: 1px 7px; color: var(--ink-2); white-space: nowrap;
+  }
+  .chip b { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  pre.body {
+    margin: 12px 16px 0; padding: 11px 12px; font-size: 12.8px; line-height: 1.62;
+    white-space: pre-wrap; word-break: break-word;
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 7px;
+    color: var(--ink-2);
+  }
+
+  .foot {
+    display: flex; align-items: flex-end; gap: 16px;
+    padding: 12px 16px 13px; margin-top: 12px; border-top: 1px solid var(--line);
+  }
+  .trail { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 0; margin: 0; padding: 0; list-style: none; flex: 1; min-width: 0; }
+  .trail li { display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--muted); }
+  .trail li .node {
+    font-weight: 600; color: var(--ink-2); padding: 1px 6px; border-radius: 4px;
+    background: var(--panel-2); border: 1px solid var(--line); white-space: nowrap;
+  }
+  .trail li .node.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 30%, var(--line)); background: var(--ok-soft); }
+  .trail li .node.bad { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 30%, var(--line)); background: var(--bad-soft); }
+  .trail li .who { color: var(--faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .trail li .arrow { color: var(--line-2); margin: 0 7px; }
+
+  .actions { display: flex; gap: 8px; flex: none; align-items: center; }
+  button.btn {
+    font: inherit; font-size: 12.5px; padding: 6px 13px; border-radius: 6px;
+    cursor: pointer; border: 1px solid var(--line-2); background: var(--panel);
+    color: var(--ink-2); transition: background .12s, border-color .12s;
+  }
+  button.btn:hover { background: var(--panel-2); }
+  button.btn.primary { background: var(--ok); border-color: var(--ok); color: #fff; font-weight: 550; }
+  button.btn.primary:hover { background: #05603a; }
+  button.btn.danger { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); }
+  button.btn.danger:hover { background: var(--bad-soft); }
+  button.btn:disabled { opacity: .5; cursor: default; }
+
+  .reject-box { display: flex; gap: 8px; padding: 0 16px 13px; }
   .reject-box[hidden] { display: none; }
-  .reject-box input { flex: 1; font: inherit; padding: 6px 10px; border-radius: 6px;
-                      border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
-  button { font: inherit; padding: 7px 14px; border-radius: 7px; cursor: pointer;
-           border: 1px solid var(--line); background: transparent; color: var(--ink); }
-  button.ok { border-color: var(--ok); color: var(--ok); }
-  button.bad { border-color: var(--bad); color: var(--bad); }
-  button:hover { background: color-mix(in srgb, var(--bg) 60%, var(--panel)); }
-  .empty { color: var(--muted); padding: 40px 0; text-align: center; }
-  .toast { position: fixed; right: 20px; bottom: 20px; background: var(--panel);
-           border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 13px; }
+  .reject-box input {
+    flex: 1; font: inherit; font-size: 12.5px; padding: 6px 10px; border-radius: 6px;
+    border: 1px solid var(--line-2); background: var(--panel); color: var(--ink);
+  }
+  .reject-box input:focus { outline: 2px solid color-mix(in srgb, var(--accent) 28%, transparent); outline-offset: -1px; border-color: var(--accent); }
+
+  .empty { text-align: center; padding: 72px 20px 40px; }
+  .empty h2 { margin: 0 0 8px; font-size: 15px; font-weight: 620; }
+  .empty p { margin: 0 auto; max-width: 480px; color: var(--muted); font-size: 13px; line-height: 1.75; }
+  .empty .btn { margin-top: 18px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(8px);
+    background: var(--ink); color: var(--panel); font-size: 12.5px; padding: 9px 16px;
+    border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity .16s, transform .16s;
+    z-index: 60;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 780px) {
+    .wrap { padding: 0 16px; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .metric:nth-child(2) { border-right: 0; }
+    .metric:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .metric + .metric { padding-left: 0; }
+    .metric:nth-child(even) { padding-left: 18px; }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .foot { flex-direction: column; align-items: stretch; }
+    .actions { justify-content: flex-end; }
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1>询价工单审批台</h1>
-  <div class="sub">模型分诊与起草，报价必须人工确认后才能外发。未批准的草稿无法进入发送队列。</div>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>询价工单审批台</h1>
+        <div class="lede">模型分诊与起草。报价草稿未经人工批准，无法进入发送队列。</div>
+      </div>
+      <div class="head-right">
+        <span class="pill"><span class="dot"></span>本地分诊</span>
+        <span class="pill" id="audit-pill">审计 0 条</span>
+      </div>
+    </div>
+    <div class="metrics" id="metrics"></div>
+    <div class="substats" id="substats"></div>
+    <nav class="tabs" id="tabs" role="tablist"></nav>
+  </div>
 </header>
 
-<div class="stats" id="stats"></div>
-<main id="list"><div class="empty">加载中</div></main>
+<main class="wrap" id="list">
+  <div class="empty"><h2>加载中</h2></div>
+</main>
+<div class="toast" id="toast"></div>
 
 <script>
-const esc = (s) => (s ?? "").replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const STATUS_LABEL = { created: '已创建', pending: '待审', approved: '已批准', rejected: '已驳回', sent: '已外发', queued: '待发送', dead: '死信' };
+const TYPE_LABEL = { inquiry: '询价', chase: '催单', complaint: '投诉', after_sales: '售后', spam: '垃圾', unknown: '未识别', other: '其他' };
+const TABS = [
+  { key: 'pending', label: '待审' },
+  { key: 'approved', label: '已批准' },
+  { key: 'rejected', label: '已驳回' },
+  { key: 'sent', label: '已外发' },
+  { key: 'all', label: '全部' },
+];
+
+const state = { tab: 'pending', stats: null, rows: [] };
+
+function fmtTime(utc) {
+  if (!utc) return '';
+  // 库里有两种格式：audit_log 是 "YYYY-MM-DD HH:MM:SS"（UTC），
+  // messages.received_at 自带时区后缀。两种都要能解析。
+  let s = String(utc).trim();
+  if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(s)) s = s.replace(' ', 'T') + 'Z';
+  const d = new Date(s);
+  if (Number.isNaN(d.getTime())) return utc;
+  const p = (n) => String(n).padStart(2, '0');
+  return `${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+const ACTOR_LABEL = { draft: '分诊', triage: '分诊', system: '系统', sales: '销售', 'sales.lead': '销售主管', ingest: '接入' };
+const actorName = (a) => ACTOR_LABEL[a] || a;
+
+function reasonOf(detail) {
+  if (!detail) return null;
+  try {
+    const o = JSON.parse(detail);
+    return o && o.reason ? String(o.reason) : null;
+  } catch (e) { return null; }
+}
+
+function renderStats(s) {
+  const main = [
+    { k: '待审草稿', v: s.pending_drafts },
+    { k: '已批准', v: s.approved },
+    { k: '已驳回', v: s.rejected },
+    { k: '已外发', v: s.sent },
+  ];
+  $('metrics').innerHTML = main.map((m) =>
+    `<div class="metric${m.v ? '' : ' zero'}"><b>${m.v}</b><span>${m.k}</span></div>`
+  ).join('');
+
+  $('substats').innerHTML = [
+    ['邮件', s.messages], ['工单', s.tickets], ['审计记录', s.audit],
+    ['待发队列', s.queued_outbox], ['需人工复核', s.needs_human], ['排队任务', s.queued_tasks],
+  ].map(([k, v]) => `<span>${k} <i>${v}</i></span>`).join('');
+
+  $('audit-pill').textContent = `审计 ${s.audit} 条`;
+
+  const countOf = {
+    pending: s.pending_drafts, approved: s.approved, rejected: s.rejected,
+    sent: s.sent, all: s.tickets,
+  };
+  $('tabs').innerHTML = TABS.map((t) =>
+    `<button class="tab" role="tab" data-tab="${t.key}" aria-selected="${t.key === state.tab}">`
+    + `${t.label}<span class="n">${countOf[t.key] ?? 0}</span></button>`
+  ).join('');
+}
+
+function trailHtml(trail) {
+  if (!trail || !trail.length) {
+    return '<li><span class="node">待审</span><span class="who">由分诊写入</span></li>';
+  }
+  const cls = (s) => (s === 'approved' || s === 'sent' ? 'ok' : s === 'rejected' || s === 'dead' ? 'bad' : '');
+  return trail.map((t, i) => {
+    const reason = reasonOf(t.detail);
+    const head = i ? '<span class="arrow">→</span>' : '';
+    const node = `<span class="node ${cls(t.to_state)}">${STATUS_LABEL[t.to_state] || esc(t.to_state)}</span>`
+      + `<span class="who">${esc(actorName(t.actor))} · ${fmtTime(t.at)}</span>`
+      + (reason ? `<span class="who">「${esc(reason.slice(0, 16))}${reason.length > 16 ? '…' : ''}」</span>` : '');
+    return `${head}<li>${node}</li>`;
+  }).join('');
+}
+
+function factsHtml(d) {
+  const cell = (label, val) => {
+    const nil = val === null || val === undefined || val === '';
+    return `<div class="fact"><dt>${label}</dt>`
+      + `<dd class="${nil ? 'nil' : ''}" title="${esc(val ?? '')}">${nil ? '未抽取' : esc(val)}</dd></div>`;
+  };
+  return cell('产品', d.product) + cell('数量', d.quantity) + cell('目的国', d.country) + cell('交期', d.delivery_date);
+}
+
+function lineItemsHtml(d) {
+  let items = [];
+  try { items = JSON.parse(d.line_items || '[]'); } catch (e) { items = []; }
+  if (!Array.isArray(items) || !items.length) return '';
+  const chips = items.map((it) => {
+    const name = it.product ?? it.name ?? '';
+    const qty = it.qty ?? it.quantity ?? '';
+    return `<span class="chip">${esc(name)}${qty === '' ? '' : ` <b>× ${esc(qty)}</b>`}</span>`;
+  }).join('');
+  return `<div class="lines"><span class="lines-label">报价明细</span>${chips}</div>`;
+}
+
+function cardHtml(d) {
+  const st = d.status;
+  const outboxNote = d.outbox_state && d.outbox_state !== 'sent'
+    ? `<span class="badge">${STATUS_LABEL[d.outbox_state] || esc(d.outbox_state)} · outbox #${d.outbox_id}</span>` : '';
+  const actions = st === 'pending'
+    ? `<div class="actions">
+         <button class="btn danger" data-act="reject" data-id="${d.draft_id}">驳回</button>
+         <button class="btn primary" data-act="approve" data-id="${d.draft_id}">批准并加入发送队列</button>
+       </div>`
+    : `<div class="actions"><span class="badge">草稿 #${d.draft_id}</span>${outboxNote}</div>`;
+
+  return `
+  <article class="card ${esc(d.priority)}" data-card="${d.draft_id}">
+    <div class="card-head">
+      <span class="badge prio ${esc(d.priority)}">${esc(String(d.priority || 'p3').toUpperCase())}</span>
+      <h2 class="subject">${esc(d.subject)}</h2>
+      <span class="badge st-${esc(st)}">${STATUS_LABEL[st] || esc(st)}</span>
+    </div>
+    <div class="meta">
+      <span>${esc(d.mail_from)}</span><span class="sep">·</span>
+      <span>${TYPE_LABEL[d.type] || esc(d.type)}</span><span class="sep">·</span>
+      <span>置信 ${Number(d.confidence ?? 0).toFixed(2)}</span><span class="sep">·</span>
+      <span class="mono">${esc(d.decision_path)}</span><span class="sep">·</span>
+      <span>${fmtTime(d.received_at)}</span>
+      ${d.needs_human ? '<span class="badge warn">需人工复核</span>' : ''}
+    </div>
+    <div class="facts">${factsHtml(d)}</div>
+    ${lineItemsHtml(d)}
+    <pre class="body">${esc(d.body)}</pre>
+    <div class="foot">
+      <ol class="trail">${trailHtml(d.trail)}</ol>
+      ${actions}
+    </div>
+    <div class="reject-box" id="rb-${d.draft_id}" hidden>
+      <input id="rr-${d.draft_id}" placeholder="驳回原因，会写入审计日志" value="信息不准确，需人工核对" />
+      <button class="btn danger" data-act="do-reject" data-id="${d.draft_id}">确认驳回</button>
+      <button class="btn" data-act="cancel-reject" data-id="${d.draft_id}">取消</button>
+    </div>
+  </article>`;
+}
+
+function emptyHtml() {
+  const s = state.stats || {};
+  const visited = (s.approved || 0) + (s.rejected || 0) + (s.sent || 0);
+  if (state.tab === 'pending' && visited > 0) {
+    return `<div class="empty">
+      <h2>待审队列已清空</h2>
+      <p>${s.messages || 0} 封邮件已全部分诊。${s.approved || 0} 条草稿经人工批准进入发送队列，${s.rejected || 0} 条被驳回，${s.audit || 0} 条状态变更写入审计日志。切到「已批准」可以逐条查看是谁在什么时候推的。</p>
+      <button class="btn" data-act="go" data-tab="approved">查看已批准</button>
+    </div>`;
+  }
+  if (state.tab === 'sent') {
+    return `<div class="empty">
+      <h2>还没有草稿真正发出</h2>
+      <p>发送队列里有 ${s.queued_outbox || 0} 条待发。本地环境没有配置 SMTP，所以它们停在排队状态。发送器失败重试三次后转入死信，不会重复外发。</p>
+      <button class="btn" data-act="go" data-tab="approved">回到已批准</button>
+    </div>`;
+  }
+  return `<div class="empty">
+    <h2>这个状态下没有工单</h2>
+    <p>先跑 <span class="mono">import</span> 把邮件入库，再跑 <span class="mono">run</span> 完成分诊与起草。</p>
+    <button class="btn" data-act="go" data-tab="all">查看全部工单</button>
+  </div>`;
+}
 
 async function loadStats() {
-  const r = await fetch('/api/stats');
-  const s = await r.json();
-  const items = [
-    ['邮件', s.messages], ['工单', s.tickets], ['待审草稿', s.pending_drafts],
-    ['已批准', s.approved], ['已驳回', s.rejected], ['已外发', s.sent],
-    ['审计条数', s.audit], ['待处理任务', s.queued_tasks],
-  ];
-  document.getElementById('stats').innerHTML = items
-    .map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+  const s = await (await fetch('/api/stats')).json();
+  state.stats = s;
+  renderStats(s);
 }
 
 async function loadList() {
-  const rows = await (await fetch('/api/drafts')).json();
-  const box = document.getElementById('list');
-  if (!rows.length) {
-    box.innerHTML = '<div class="empty">没有待审草稿。先跑 import 和 run。</div>';
-    return;
-  }
-  box.innerHTML = rows.map(d => `
-    <article class="card">
-      <div class="row">
-        <p class="subject">${esc(d.subject)}</p>
-        <span class="tag ${esc(d.priority)}">${esc(d.priority)}</span>
-        <span class="tag">${esc(d.type)}</span>
-        <span class="tag">置信 ${Number(d.confidence).toFixed(2)}</span>
-        <span class="tag">${esc(d.decision_path)}</span>
-        ${d.needs_human ? '<span class="tag human">需人工判断</span>' : ''}
-      </div>
-      <div class="meta">
-        ${esc(d.mail_from)} ｜ 产品 ${esc(d.product || '未抽取')} ｜ 数量 ${d.quantity ?? '未抽取'}
-        ｜ 目的国 ${esc(d.country || '-')} ｜ 草稿 #${d.draft_id}
-      </div>
-      <pre class="body">${esc(d.body)}</pre>
-      <div class="actions">
-        <button class="ok" onclick="approve(${d.draft_id})">批准并加入发送队列</button>
-        <button class="bad" onclick="askReject(${d.draft_id})">驳回</button>
-      </div>
-      <div class="reject-box" id="rb-${d.draft_id}" hidden>
-        <input id="rr-${d.draft_id}" value="信息不准确，需人工核对" placeholder="驳回原因，会写进审计" />
-        <button class="bad" onclick="doReject(${d.draft_id})">确认驳回</button>
-        <button onclick="cancelReject(${d.draft_id})">取消</button>
-      </div>
-    </article>`).join('');
+  const rows = await (await fetch(`/api/drafts?status=${encodeURIComponent(state.tab)}`)).json();
+  state.rows = rows;
+  $('list').innerHTML = rows.length ? rows.map(cardHtml).join('') : emptyHtml();
+}
+
+async function refresh() {
+  // 必须先拿到统计再渲染列表：空状态要根据统计判断是"队列清空"还是"从未导入"
+  await loadStats();
+  await loadList();
+}
+
+function switchTab(tab) {
+  if (!TABS.some((t) => t.key === tab)) tab = 'pending';
+  state.tab = tab;
+  history.replaceState(null, '', `#${tab}`);
+  document.querySelectorAll('.tab').forEach((el) => {
+    el.setAttribute('aria-selected', String(el.dataset.tab === tab));
+  });
+  loadList();
+}
+
+function toast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 2200);
 }
 
 async function post(path, body) {
   const r = await fetch(path, {
-    method: 'POST', headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify(body),
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
   });
   const data = await r.json().catch(() => ({}));
   if (!r.ok) { toast(data.detail || '操作失败'); return null; }
   return data;
 }
 
-async function approve(id) {
-  const data = await post(`/api/drafts/${id}/approve`, {actor: 'sales.lead'});
-  if (!data) return;
-  toast(`已批准，outbox=${data.outbox_id}`);
-  await Promise.all([loadStats(), loadList()]);
-}
+document.addEventListener('click', async (e) => {
+  const tab = e.target.closest('.tab');
+  if (tab) { switchTab(tab.dataset.tab); return; }
 
-function askReject(id) {
-  const box = document.getElementById(`rb-${id}`);
-  box.hidden = false;
-  document.getElementById(`rr-${id}`).select();
-}
+  const btn = e.target.closest('[data-act]');
+  if (!btn) return;
+  const act = btn.dataset.act;
+  const id = Number(btn.dataset.id);
 
-function cancelReject(id) {
-  document.getElementById(`rb-${id}`).hidden = true;
-}
+  if (act === 'go') { switchTab(btn.dataset.tab); return; }
 
-async function doReject(id) {
-  const reason = document.getElementById(`rr-${id}`).value.trim() || '未填写原因';
-  const data = await post(`/api/drafts/${id}/reject`, {actor: 'sales.lead', reason});
-  if (!data) return;
-  toast('已驳回');
-  await Promise.all([loadStats(), loadList()]);
-}
+  if (act === 'approve') {
+    btn.disabled = true;
+    const data = await post(`/api/drafts/${id}/approve`, { actor: 'sales.lead' });
+    if (!data) { btn.disabled = false; return; }
+    toast(`已批准，进入发送队列 #${data.outbox_id}`);
+    await refresh();
+    return;
+  }
 
-function toast(msg) {
-  const el = document.createElement('div');
-  el.className = 'toast'; el.textContent = msg;
-  document.body.appendChild(el);
-  setTimeout(() => el.remove(), 2400);
-}
+  if (act === 'reject') {
+    $(`rb-${id}`).hidden = false;
+    $(`rr-${id}`).focus();
+    return;
+  }
 
-Promise.all([loadStats(), loadList()]);
+  if (act === 'cancel-reject') {
+    $(`rb-${id}`).hidden = true;
+    return;
+  }
+
+  if (act === 'do-reject') {
+    const reason = $(`rr-${id}`).value.trim() || '未填写原因';
+    btn.disabled = true;
+    const data = await post(`/api/drafts/${id}/reject`, { actor: 'sales.lead', reason });
+    if (!data) { btn.disabled = false; return; }
+    toast('已驳回，原因写入审计');
+    await refresh();
+  }
+});
+
+window.addEventListener('hashchange', () => switchTab(location.hash.slice(1)));
+
+state.tab = location.hash.slice(1) || 'pending';
+refresh().then(() => {
+  document.querySelectorAll('.tab').forEach((el) => {
+    el.setAttribute('aria-selected', String(el.dataset.tab === state.tab));
+  });
+});
 </script>
 </body>
 </html>

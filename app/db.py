@@ -17,7 +17,11 @@ SCHEMA_PATH = Path(__file__).resolve().parent / "schema.sql"
 
 
 def connect(db_path: Path | str = DB_PATH) -> sqlite3.Connection:
-    Path(db_path).parent.mkdir(parents=True, exist_ok=True)
+    # 每次连接都 mkdir 是多余的 syscall，目录在正常部署里一定已存在。
+    # 只在缺失时创建，避免在受限文件系统代理下把每个请求都拖进目录创建路径。
+    parent = Path(db_path).parent
+    if not parent.is_dir():
+        parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(db_path), timeout=10, isolation_level=None)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
