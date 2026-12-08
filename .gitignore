@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 运行时产物，不入库
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/_pytest/
+data/_test/
+data/_test_fixtures/
+
+# 以下入库，它们是作品的一部分
+# data/samples/*.eml      标注样本
+# data/labels.jsonl       标注
+# data/fixtures/*.json    录制的模型输出，让回放演示在别人机器上也能跑
+# data/eval_report.md     评测报告
