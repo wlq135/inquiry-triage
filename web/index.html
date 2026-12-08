@@ -422,6 +422,12 @@ function emptyHtml() {
       <button class="btn" data-act="go" data-tab="approved">回到已批准</button>
     </div>`;
   }
+  if (state.tab === 'pending' && (s.messages || 0) > 0 && !(s.tickets || 0)) {
+    return `<div class="empty">
+      <h2>邮件已入库，等待分诊</h2>
+      <p>${s.messages} 封邮件按内容哈希去重后入库，工单还没生成。跑 <span class="mono">run</span> 让 worker 领取任务，分诊结果和草稿会出现在这里。</p>
+    </div>`;
+  }
   return `<div class="empty">
     <h2>这个状态下没有工单</h2>
     <p>先跑 <span class="mono">import</span> 把邮件入库，再跑 <span class="mono">run</span> 完成分诊与起草。</p>
