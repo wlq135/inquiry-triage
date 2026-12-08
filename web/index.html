@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>询价工单审批台</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --ink: #16181d; --muted: #6b7280;
+    --line: #e3e6ec; --p1: #c0392b; --p2: #b7791f; --p3: #4a5568;
+    --ok: #1f7a4d; --bad: #a33; --accent: #2c5aa0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12141a; --panel: #1a1d25; --ink: #e8eaef; --muted: #9aa2ae;
+      --line: #2a2f3a; --p1: #e06c5e; --p2: #d9a441; --p3: #9aa2ae;
+      --ok: #4caf82; --bad: #e07070; --accent: #7aa7e8;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 14px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  header { padding: 20px 28px 12px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0 0 4px; font-size: 17px; letter-spacing: .2px; }
+  .sub { color: var(--muted); font-size: 12.5px; }
+  .stats { display: flex; gap: 22px; padding: 14px 28px; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 19px; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 12px; }
+  main { padding: 8px 28px 60px; display: grid; gap: 14px; max-width: 980px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .row { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .tag { font-size: 11.5px; padding: 2px 7px; border-radius: 5px; border: 1px solid var(--line); color: var(--muted); }
+  .tag.p1 { color: var(--p1); border-color: var(--p1); }
+  .tag.p2 { color: var(--p2); border-color: var(--p2); }
+  .tag.p3 { color: var(--p3); }
+  .tag.human { color: var(--bad); border-color: var(--bad); }
+  .subject { font-weight: 600; margin: 0; }
+  .meta { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  pre.body { white-space: pre-wrap; margin: 12px 0 14px; padding: 12px;
+             background: color-mix(in srgb, var(--bg) 70%, var(--panel));
+             border: 1px dashed var(--line); border-radius: 8px; font-size: 13px; }
+  .actions { display: flex; gap: 10px; }
+  button { font: inherit; padding: 7px 14px; border-radius: 7px; cursor: pointer;
+           border: 1px solid var(--line); background: transparent; color: var(--ink); }
+  button.ok { border-color: var(--ok); color: var(--ok); }
+  button.bad { border-color: var(--bad); color: var(--bad); }
+  button:hover { background: color-mix(in srgb, var(--bg) 60%, var(--panel)); }
+  .empty { color: var(--muted); padding: 40px 0; text-align: center; }
+  .toast { position: fixed; right: 20px; bottom: 20px; background: var(--panel);
+           border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>询价工单审批台</h1>
+  <div class="sub">模型分诊与起草，报价必须人工确认后才能外发。未批准的草稿无法进入发送队列。</div>
+</header>
+
+<div class="stats" id="stats"></div>
+<main id="list"><div class="empty">加载中</div></main>
+
+<script>
+const esc = (s) => (s ?? "").replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function loadStats() {
+  const r = await fetch('/api/stats');
+  const s = await r.json();
+  const items = [
+    ['邮件', s.messages], ['工单', s.tickets], ['待审草稿', s.pending_drafts],
+    ['已批准', s.approved], ['已外发', s.sent], ['审计条数', s.audit], ['待处理任务', s.queued_tasks],
+  ];
+  document.getElementById('stats').innerHTML = items
+    .map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+}
+
+async function loadList() {
+  const rows = await (await fetch('/api/drafts')).json();
+  const box = document.getElementById('list');
+  if (!rows.length) {
+    box.innerHTML = '<div class="empty">没有待审草稿。先跑 import 和 run。</div>';
+    return;
+  }
+  box.innerHTML = rows.map(d => `
+    <article class="card">
+      <div class="row">
+        <p class="subject">${esc(d.subject)}</p>
+        <span class="tag ${esc(d.priority)}">${esc(d.priority)}</span>
+        <span class="tag">${esc(d.type)}</span>
+        <span class="tag">置信 ${Number(d.confidence).toFixed(2)}</span>
+        <span class="tag">${esc(d.decision_path)}</span>
+        ${d.needs_human ? '<span class="tag human">需人工判断</span>' : ''}
+      </div>
+      <div class="meta">
+        ${esc(d.mail_from)} ｜ 产品 ${esc(d.product || '未抽取')} ｜ 数量 ${d.quantity ?? '未抽取'}
+        ｜ 目的国 ${esc(d.country || '-')} ｜ 草稿 #${d.draft_id}
+      </div>
+      <pre class="body">${esc(d.body)}</pre>
+      <div class="actions">
+        <button class="ok" onclick="decide(${d.draft_id}, 'approve')">批准并加入发送队列</button>
+        <button class="bad" onclick="decide(${d.draft_id}, 'reject')">驳回</button>
+      </div>
+    </article>`).join('');
+}
+
+async function decide(id, action) {
+  const reason = action === 'reject' ? prompt('驳回原因') : null;
+  if (action === 'reject' && !reason) return;
+  const r = await fetch(`/api/drafts/${id}/${action}`, {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({actor: 'sales.lead', reason}),
+  });
+  const data = await r.json();
+  if (!r.ok) { toast(data.detail || '操作失败'); return; }
+  toast(action === 'approve' ? `已批准，outbox=${data.outbox_id}` : '已驳回');
+  await Promise.all([loadStats(), loadList()]);
+}
+
+function toast(msg) {
+  const el = document.createElement('div');
+  el.className = 'toast'; el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2400);
+}
+
+Promise.all([loadStats(), loadList()]);
+</script>
+</body>
+</html>
