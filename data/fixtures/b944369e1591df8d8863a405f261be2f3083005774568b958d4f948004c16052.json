@@ -1,0 +1,5 @@
+{
+  "text": "{\n  \"type\": \"inquiry\",\n  \"priority\": \"p1\",\n  \"confidence\": 1,\n  \"product\": \"黄铜钥匙扣\",\n  \"quantity\": 200,\n  \"delivery_date\": \"2027-01-15\",\n  \"country\": \"ES\"\n}",
+  "tokens": 472,
+  "model": "qwen2.5:3b"
+}

@@ -1,0 +1,5 @@
+{
+  "text": "{\n  \"type\": \"inquiry\",\n  \"priority\": \"p1\",\n  \"confidence\": 1,\n  \"product\": \"不锈钢保温杯\",\n  \"quantity\": 200,\n  \"delivery_date\": \"2027-03-10\",\n  \"country\": \"US\"\n}",
+  "tokens": 464,
+  "model": "qwen2.5:3b"
+}

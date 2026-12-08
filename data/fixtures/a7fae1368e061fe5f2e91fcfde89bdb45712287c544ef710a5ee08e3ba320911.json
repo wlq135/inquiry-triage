@@ -1,0 +1,5 @@
+{
+  "text": "{\n  \"type\": \"inquiry\",\n  \"priority\": \"p1\",\n  \"confidence\": 1,\n  \"product\": \"水晶奖杯\",\n  \"quantity\": 2000,\n  \"delivery_date\": \"2027-04-15\",\n  \"country\": \"CA\"\n}",
+  "tokens": 465,
+  "model": "qwen2.5:3b"
+}

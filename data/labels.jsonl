@@ -1,0 +1,60 @@
+{"id": "m001", "filename": "m001.eml", "type": "inquiry", "product": "ceramic mugs", "quantity": 200, "delivery_date": "2027-01-15", "country": "DE"}
+{"id": "m002", "filename": "m002.eml", "type": "inquiry", "product": "stainless steel bottles", "quantity": 800, "delivery_date": "2027-02-01", "country": "US"}
+{"id": "m003", "filename": "m003.eml", "type": "inquiry", "product": "silicone kitchen utensils", "quantity": 2000, "delivery_date": "2027-02-20", "country": "AU"}
+{"id": "m004", "filename": "m004.eml", "type": "inquiry", "product": "crystal trophies", "quantity": 200, "delivery_date": "2027-03-10", "country": "CA"}
+{"id": "m005", "filename": "m005.eml", "type": "inquiry", "product": "acrylic display stands", "quantity": 800, "delivery_date": "2027-03-31", "country": "NL"}
+{"id": "m006", "filename": "m006.eml", "type": "inquiry", "product": "cotton tote bags", "quantity": 2000, "delivery_date": "2027-04-15", "country": "FR"}
+{"id": "m007", "filename": "m007.eml", "type": "inquiry", "product": "bamboo cutting boards", "quantity": 200, "delivery_date": "2027-01-15", "country": "AE"}
+{"id": "m008", "filename": "m008.eml", "type": "inquiry", "product": "glass candle holders", "quantity": 800, "delivery_date": "2027-02-01", "country": "GB"}
+{"id": "m009", "filename": "m009.eml", "type": "inquiry", "product": "brass keychains", "quantity": 2000, "delivery_date": "2027-02-20", "country": "ES"}
+{"id": "m010", "filename": "m010.eml", "type": "inquiry", "product": "wooden photo frames", "quantity": 200, "delivery_date": "2027-03-10", "country": "IT"}
+{"id": "m011", "filename": "m011.eml", "type": "inquiry", "product": "ceramic mugs", "quantity": 800, "delivery_date": "2027-03-31", "country": "DE"}
+{"id": "m012", "filename": "m012.eml", "type": "inquiry", "product": "stainless steel bottles", "quantity": 2000, "delivery_date": "2027-04-15", "country": "US"}
+{"id": "m013", "filename": "m013.eml", "type": "inquiry", "product": "silicone kitchen utensils", "quantity": 200, "delivery_date": "2027-01-15", "country": "AU"}
+{"id": "m014", "filename": "m014.eml", "type": "inquiry", "product": "crystal trophies", "quantity": 800, "delivery_date": "2027-02-01", "country": "CA"}
+{"id": "m015", "filename": "m015.eml", "type": "inquiry", "product": "acrylic display stands", "quantity": 2000, "delivery_date": "2027-02-20", "country": "NL"}
+{"id": "m016", "filename": "m016.eml", "type": "inquiry", "product": "cotton tote bags", "quantity": 200, "delivery_date": "2027-03-10", "country": "FR"}
+{"id": "m017", "filename": "m017.eml", "type": "inquiry", "product": "bamboo cutting boards", "quantity": 800, "delivery_date": "2027-03-31", "country": "AE"}
+{"id": "m018", "filename": "m018.eml", "type": "inquiry", "product": "glass candle holders", "quantity": 2000, "delivery_date": "2027-04-15", "country": "GB"}
+{"id": "m019", "filename": "m019.eml", "type": "inquiry", "product": "黄铜钥匙扣", "quantity": 200, "delivery_date": "2027-01-15", "country": "ES"}
+{"id": "m020", "filename": "m020.eml", "type": "inquiry", "product": "木质相框", "quantity": 800, "delivery_date": "2027-02-01", "country": "IT"}
+{"id": "m021", "filename": "m021.eml", "type": "inquiry", "product": "陶瓷马克杯", "quantity": 2000, "delivery_date": "2027-02-20", "country": "DE"}
+{"id": "m022", "filename": "m022.eml", "type": "inquiry", "product": "不锈钢保温杯", "quantity": 200, "delivery_date": "2027-03-10", "country": "US"}
+{"id": "m023", "filename": "m023.eml", "type": "inquiry", "product": "硅胶厨具", "quantity": 800, "delivery_date": "2027-03-31", "country": "AU"}
+{"id": "m024", "filename": "m024.eml", "type": "inquiry", "product": "水晶奖杯", "quantity": 2000, "delivery_date": "2027-04-15", "country": "CA"}
+{"id": "m025", "filename": "m025.eml", "type": "inquiry", "product": "亚克力展示架", "quantity": 200, "delivery_date": "2027-01-15", "country": "NL"}
+{"id": "m026", "filename": "m026.eml", "type": "chase", "product": "crystal trophies", "quantity": 500, "delivery_date": null, "country": null}
+{"id": "m027", "filename": "m027.eml", "type": "chase", "product": "acrylic display stands", "quantity": 800, "delivery_date": "2027-02-20", "country": "AE"}
+{"id": "m028", "filename": "m028.eml", "type": "chase", "product": "cotton tote bags", "quantity": 1000, "delivery_date": null, "country": null}
+{"id": "m029", "filename": "m029.eml", "type": "chase", "product": "bamboo cutting boards", "quantity": 1500, "delivery_date": null, "country": "ES"}
+{"id": "m030", "filename": "m030.eml", "type": "chase", "product": "glass candle holders", "quantity": 2000, "delivery_date": "2027-04-15", "country": "IT"}
+{"id": "m031", "filename": "m031.eml", "type": "chase", "product": "brass keychains", "quantity": 3000, "delivery_date": null, "country": null}
+{"id": "m032", "filename": "m032.eml", "type": "chase", "product": "wooden photo frames", "quantity": 5000, "delivery_date": null, "country": null}
+{"id": "m033", "filename": "m033.eml", "type": "chase", "product": "ceramic mugs", "quantity": 200, "delivery_date": null, "country": "AU"}
+{"id": "m034", "filename": "m034.eml", "type": "chase", "product": "stainless steel bottles", "quantity": 300, "delivery_date": null, "country": null}
+{"id": "m035", "filename": "m035.eml", "type": "chase", "product": "silicone kitchen utensils", "quantity": 500, "delivery_date": null, "country": null}
+{"id": "m036", "filename": "m036.eml", "type": "complaint", "product": "cotton tote bags", "quantity": 1000, "delivery_date": "2027-03-10", "country": null}
+{"id": "m037", "filename": "m037.eml", "type": "complaint", "product": "bamboo cutting boards", "quantity": 1500, "delivery_date": null, "country": "CA"}
+{"id": "m038", "filename": "m038.eml", "type": "complaint", "product": "glass candle holders", "quantity": 2000, "delivery_date": "2027-04-15", "country": null}
+{"id": "m039", "filename": "m039.eml", "type": "complaint", "product": "brass keychains", "quantity": 3000, "delivery_date": "2027-01-15", "country": null}
+{"id": "m040", "filename": "m040.eml", "type": "complaint", "product": "wooden photo frames", "quantity": 5000, "delivery_date": null, "country": "AE"}
+{"id": "m041", "filename": "m041.eml", "type": "complaint", "product": "ceramic mugs", "quantity": 200, "delivery_date": "2027-02-20", "country": null}
+{"id": "m042", "filename": "m042.eml", "type": "complaint", "product": "stainless steel bottles", "quantity": 300, "delivery_date": "2027-03-10", "country": null}
+{"id": "m043", "filename": "m043.eml", "type": "complaint", "product": "silicone kitchen utensils", "quantity": 500, "delivery_date": null, "country": "IT"}
+{"id": "m044", "filename": "m044.eml", "type": "after_sales", "product": "glass candle holders", "quantity": 2000, "delivery_date": null, "country": null}
+{"id": "m045", "filename": "m045.eml", "type": "after_sales", "product": "brass keychains", "quantity": null, "delivery_date": null, "country": null}
+{"id": "m046", "filename": "m046.eml", "type": "after_sales", "product": "wooden photo frames", "quantity": null, "delivery_date": null, "country": "AE"}
+{"id": "m047", "filename": "m047.eml", "type": "after_sales", "product": "ceramic mugs", "quantity": 200, "delivery_date": null, "country": null}
+{"id": "m048", "filename": "m048.eml", "type": "after_sales", "product": "stainless steel bottles", "quantity": null, "delivery_date": null, "country": null}
+{"id": "m049", "filename": "m049.eml", "type": "after_sales", "product": "silicone kitchen utensils", "quantity": null, "delivery_date": null, "country": "IT"}
+{"id": "m050", "filename": "m050.eml", "type": "after_sales", "product": "crystal trophies", "quantity": 800, "delivery_date": null, "country": null}
+{"id": "m051", "filename": "m051.eml", "type": "after_sales", "product": "acrylic display stands", "quantity": null, "delivery_date": null, "country": null}
+{"id": "m052", "filename": "m052.eml", "type": "after_sales", "product": "cotton tote bags", "quantity": null, "delivery_date": null, "country": "AU"}
+{"id": "m053", "filename": "m053.eml", "type": "after_sales", "product": "bamboo cutting boards", "quantity": 2000, "delivery_date": null, "country": null}
+{"id": "m054", "filename": "m054.eml", "type": "after_sales", "product": "glass candle holders", "quantity": null, "delivery_date": null, "country": null}
+{"id": "m055", "filename": "m055.eml", "type": "after_sales", "product": "brass keychains", "quantity": null, "delivery_date": null, "country": "FR"}
+{"id": "m056", "filename": "m056.eml", "type": "spam", "product": null, "quantity": null, "delivery_date": null, "country": null}
+{"id": "m057", "filename": "m057.eml", "type": "spam", "product": null, "quantity": null, "delivery_date": null, "country": null}
+{"id": "m058", "filename": "m058.eml", "type": "spam", "product": null, "quantity": null, "delivery_date": null, "country": null}
+{"id": "m059", "filename": "m059.eml", "type": "spam", "product": null, "quantity": null, "delivery_date": null, "country": null}
+{"id": "m060", "filename": "m060.eml", "type": "spam", "product": null, "quantity": null, "delivery_date": null, "country": null}

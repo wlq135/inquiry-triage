@@ -1,0 +1,5 @@
+{
+  "text": "{\n  \"type\": \"chase\",\n  \"priority\": \"p1\",\n  \"confidence\": 0.9,\n  \"product\": \"cotton tote bags\",\n  \"quantity\": 1000,\n  \"delivery_date\": null,\n  \"country\": null\n}",
+  "tokens": 438,
+  "model": "qwen2.5:3b"
+}

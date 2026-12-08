@@ -1,0 +1,5 @@
+{
+  "text": "{\n  \"type\": \"spam\",\n  \"priority\": \"p3\",\n  \"confidence\": 0.9,\n  \"product\": null,\n  \"quantity\": null,\n  \"delivery_date\": null,\n  \"country\": null\n}",
+  "tokens": 425,
+  "model": "qwen2.5:3b"
+}

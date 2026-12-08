@@ -1,0 +1,5 @@
+{
+  "text": "{\n  \"type\": \"complaint\",\n  \"priority\": \"p1\",\n  \"confidence\": 0.9,\n  \"product\": \"bamboo cutting boards\",\n  \"quantity\": 1500,\n  \"delivery_date\": null,\n  \"country\": \"CA\"\n}",
+  "tokens": 444,
+  "model": "qwen2.5:3b"
+}

@@ -1,0 +1,5 @@
+{
+  "text": "{\n  \"type\": \"chase\",\n  \"priority\": \"p1\",\n  \"confidence\": 0.9,\n  \"product\": \"acrylic display stands\",\n  \"quantity\": null,\n  \"delivery_date\": \"2027-02-20\",\n  \"country\": \"AE\"\n}",
+  "tokens": 460,
+  "model": "qwen2.5:3b"
+}

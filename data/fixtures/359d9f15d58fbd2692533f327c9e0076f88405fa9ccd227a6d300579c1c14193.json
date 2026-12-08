@@ -1,0 +1,5 @@
+{
+  "text": "{\n  \"type\": \"inquiry\",\n  \"priority\": \"p1\",\n  \"confidence\": 1,\n  \"product\": \"木质相框\",\n  \"quantity\": 800,\n  \"delivery_date\": \"2027-02-01\",\n  \"country\": \"IT\"\n}",
+  "tokens": 463,
+  "model": "qwen2.5:3b"
+}

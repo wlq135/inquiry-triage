@@ -1,0 +1,5 @@
+{
+  "text": "{\n  \"type\": \"after_sales\",\n  \"priority\": \"p1\",\n  \"confidence\": 0.9,\n  \"product\": \"ceramic mugs\",\n  \"quantity\": null,\n  \"delivery_date\": null,\n  \"country\": null\n}",
+  "tokens": 433,
+  "model": "qwen2.5:3b"
+}
