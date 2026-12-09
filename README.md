@@ -16,16 +16,20 @@ uv pip install fastapi uvicorn pydantic httpx pytest pytest-asyncio
 python -m app.seed                 # 生成 60 封标注样本
 python -m app.cli init             # 建库
 python -m app.cli import           # 导入（可重复执行，验证幂等）
-python -m app.cli run --once --provider fake
+python -m app.cli run --once --provider fake   # 冒烟用，内部走规则，不产生模型输出
 python -m app.cli list
 ```
 
 审批台：
 
 ```bash
-python -m uvicorn app.main:app --port 8765
-# 打开 http://127.0.0.1:8765
+python -m uvicorn app.main:app --port 8766
+# 打开 http://127.0.0.1:8766
 ```
+
+界面按状态分页：待审、已批准、已驳回、已外发、全部，每页带各自计数。
+每条草稿渲染模型抽取的字段、报价明细和正文，底部一行是状态轨迹，
+可以追到是哪一步、由谁、在什么时间推进的，驳回原因也在里面。
 
 发一轮外发（含失败重试）：
 
@@ -172,6 +176,7 @@ python -m app.cli run --once
 - 延迟数值不稳定。v2 的 P50 在两轮运行中分别是 1496 与 2249 ms，v1 是 3552 与 3148 ms，受机器负载影响。可信的是同一轮内的对比方向，不是绝对值，更不能当作性能承诺。
 - 外发是模拟的，没有接真实 SMTP，也没有处理退信与投诉率。
 - 单进程 worker，没有做多实例并发压测。
+- 审批台没有登录和权限。`actor` 由前端硬编码为 `sales.lead`，审计里记的是这个常量，不是真实操作人。接真实业务时这个字段必须来自会话，否则审计链条在权限维度上是断的。
 
 ## 六、下一步
 
